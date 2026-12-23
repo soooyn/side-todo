@@ -1,0 +1,167 @@
+/* Warm Studio Companion Design Tokens — Cozy, Rounded, Commercial Polish */
+
+:root,
+[data-theme="linen"] {
+  color-scheme: light;
+  --bg-canvas: #faf6f0;
+  --bg-header: #f7f1e8;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fffcf8;
+  --bg-selected: #fff1f3;
+  --bg-pill: #f1e9de;
+  --bg-pill-hover: #e9dfd1;
+  --bg-input: #ffffff;
+  --bg-sheet: #fdfaf5;
+
+  --border-window: rgba(120, 96, 72, 0.18);
+  --border-subtle: rgba(120, 96, 72, 0.12);
+  --border-strong: rgba(120, 96, 72, 0.24);
+
+  --text-primary: #251f1a;
+  --text-secondary: #74675c;
+  --text-tertiary: #a29487;
+  --text-done: #b0a397;
+
+  --accent: #e85b71;
+  --accent-hover: #d84960;
+  --accent-soft: rgba(232, 91, 113, 0.12);
+  --accent-glow: rgba(232, 91, 113, 0.22);
+  --accent-fg: #ffffff;
+
+  --important: #e39220;
+  --important-soft: rgba(227, 146, 32, 0.14);
+
+  --danger: #d94652;
+  --danger-soft: rgba(217, 70, 82, 0.12);
+
+  --success: #289668;
+  --success-soft: rgba(40, 150, 104, 0.13);
+
+  --shadow-window: 0 10px 28px rgba(45, 31, 18, 0.14), 0 2px 6px rgba(45, 31, 18, 0.06);
+  --shadow-card: 0 2px 8px rgba(56, 38, 22, 0.045), 0 1px 2px rgba(56, 38, 22, 0.03);
+  --shadow-card-hover: 0 5px 14px rgba(56, 38, 22, 0.08), 0 1px 3px rgba(56, 38, 22, 0.04);
+  --shadow-popover: 0 14px 36px rgba(45, 31, 18, 0.16), 0 2px 6px rgba(45, 31, 18, 0.06);
+
+  --radius-window: 22px;
+  --radius-card: 16px;
+  --radius-control: 12px;
+
+  --font-sans: "Pretendard Variable", "Pretendard", "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+[data-theme="latte"] {
+  color-scheme: light;
+  --bg-canvas: #f8f2e8;
+  --bg-header: #f3eadc;
+  --bg-card: #fffdf9;
+  --bg-card-hover: #ffffff;
+  --bg-selected: #fff4e5;
+  --bg-pill: #eee4d4;
+  --bg-pill-hover: #e5d8c4;
+  --bg-input: #fffdf9;
+  --bg-sheet: #fbf6ee;
+
+  --border-window: rgba(128, 96, 58, 0.2);
+  --border-subtle: rgba(128, 96, 58, 0.13);
+  --border-strong: rgba(128, 96, 58, 0.26);
+
+  --text-primary: #292017;
+  --text-secondary: #796857;
+  --text-tertiary: #a69582;
+  --text-done: #b5a694;
+
+  --accent: #d97a26;
+  --accent-hover: #c56a19;
+  --accent-soft: rgba(217, 122, 38, 0.13);
+  --accent-glow: rgba(217, 122, 38, 0.24);
+  --accent-fg: #ffffff;
+
+  --important: #d68516;
+  --important-soft: rgba(214, 133, 22, 0.15);
+
+  --danger: #d44545;
+  --danger-soft: rgba(212, 69, 69, 0.12);
+
+  --success: #2a8f63;
+  --success-soft: rgba(42, 143, 99, 0.13);
+}
+
+[data-theme="matcha"] {
+  color-scheme: light;
+  --bg-canvas: #f4f6ef;
+  --bg-header: #edf1e6;
+  --bg-card: #fcfdf9;
+  --bg-card-hover: #ffffff;
+  --bg-selected: #e9f5ee;
+  --bg-pill: #e7ede0;
+  --bg-pill-hover: #dce5d3;
+  --bg-input: #fcfdf9;
+  --bg-sheet: #f8faf4;
+
+  --border-window: rgba(74, 102, 78, 0.18);
+  --border-subtle: rgba(74, 102, 78, 0.12);
+  --border-strong: rgba(74, 102, 78, 0.24);
+
+  --text-primary: #1e261f;
+  --text-secondary: #5c6e5f;
+  --text-tertiary: #8d9e90;
+  --text-done: #9eaea0;
+
+  --accent: #2e8b5b;
+  --accent-hover: #23744a;
+  --accent-soft: rgba(46, 139, 91, 0.13);
+  --accent-glow: rgba(46, 139, 91, 0.24);
+  --accent-fg: #ffffff;
+
+  --important: #d98e1e;
+  --important-soft: rgba(217, 142, 30, 0.14);
+
+  --danger: #d44751;
+  --danger-soft: rgba(212, 71, 81, 0.12);
+
+  --success: #2e8b5b;
+  --success-soft: rgba(46, 139, 91, 0.13);
+}
+
+[data-theme="espresso"] {
+  color-scheme: dark;
+  --bg-canvas: #1c1816;
+  --bg-header: #161311;
+  --bg-card: #26211e;
+  --bg-card-hover: #2c2622;
+  --bg-selected: rgba(242, 123, 142, 0.14);
+  --bg-pill: #2d2723;
+  --bg-pill-hover: #37302b;
+  --bg-input: #241f1c;
+  --bg-sheet: #201c19;
+
+  --border-window: rgba(245, 228, 210, 0.12);
+  --border-subtle: rgba(245, 228, 210, 0.08);
+  --border-strong: rgba(245, 228, 210, 0.18);
+
+  --text-primary: #f6efe8;
+  --text-secondary: #aa9d92;
+  --text-tertiary: #7c7066;
+  --text-done: #6e635a;
+
+  --accent: #f27b8e;
+  --accent-hover: #ff90a2;
+  --accent-soft: rgba(242, 123, 142, 0.16);
+  --accent-glow: rgba(242, 123, 142, 0.28);
+  --accent-fg: #1b1514;
+
+  --important: #f2b44b;
+  --important-soft: rgba(242, 180, 75, 0.16);
+
+  --danger: #f26c76;
+  --danger-soft: rgba(242, 108, 118, 0.17);
+
+  --success: #48c991;
+  --success-soft: rgba(72, 201, 145, 0.16);
+
+  --shadow-window: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.32);
+  --shadow-popover: 0 18px 42px rgba(0, 0, 0, 0.56);
+}

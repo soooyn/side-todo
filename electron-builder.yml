@@ -1,0 +1,58 @@
+appId: io.sia.todo
+productName: TODO
+copyright: Copyright © 2026 Sia
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/icon.png
+extraMetadata:
+  main: dist-electron/main.cjs
+asar: true
+
+mac:
+  category: public.app-category.productivity
+  icon: build/icon.png
+  hardenedRuntime: true
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TODO
+
+linux:
+  icon: build/icon.png
+  category: Utility
+  maintainer: Sia <sia@localhost>
+  synopsis: Modern cross-platform To-Do, Markdown Notes & Focus Timer
+  syncDesktopName: true
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
