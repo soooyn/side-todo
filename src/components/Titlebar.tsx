@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   Download,
+  ExternalLink,
   FolderInput,
   Maximize2,
   Minimize2,
@@ -50,6 +51,8 @@ export const Titlebar: React.FC<TitlebarProps> = ({
 }) => {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const popRef = useRef<HTMLDivElement>(null);
+  const isWeb = platform === "web";
+  const releasesUrl = "https://github.com/soooyn/side-todo/releases/latest";
 
   useEffect(() => {
     if (!popoverOpen) return;
@@ -73,14 +76,29 @@ export const Titlebar: React.FC<TitlebarProps> = ({
       </div>
 
       <div className="header-actions">
-        <button
-          className={`icon-btn ${settings.alwaysOnTop ? "active" : ""}`}
-          onClick={() => onUpdateSettings({ alwaysOnTop: !settings.alwaysOnTop })}
-          title={settings.alwaysOnTop ? "항상 위 고정됨 (클릭하여 해제)" : "항상 화면 위에 고정"}
-          aria-label="항상 위 고정"
-        >
-          <Pin size={14.5} strokeWidth={1.9} fill={settings.alwaysOnTop ? "currentColor" : "none"} />
-        </button>
+        {!isWeb && (
+          <button
+            className={`icon-btn ${settings.alwaysOnTop ? "active" : ""}`}
+            onClick={() => onUpdateSettings({ alwaysOnTop: !settings.alwaysOnTop })}
+            title={settings.alwaysOnTop ? "항상 위 고정됨 (클릭하여 해제)" : "항상 화면 위에 고정"}
+            aria-label="항상 위 고정"
+          >
+            <Pin size={14.5} strokeWidth={1.9} fill={settings.alwaysOnTop ? "currentColor" : "none"} />
+          </button>
+        )}
+
+        {isWeb && (
+          <a
+            href={releasesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="web-download-pill"
+            title="Windows · macOS · Linux 데스크톱 앱 다운로드"
+          >
+            <Download size={12.5} strokeWidth={2} />
+            <span>앱 다운로드</span>
+          </a>
+        )}
 
         <button
           className="icon-btn"
@@ -121,31 +139,35 @@ export const Titlebar: React.FC<TitlebarProps> = ({
                 </div>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <div className="inspector-label">
-                  <span>창 투명도</span>
-                  <span className="tabular">{Math.round((settings.opacity ?? 0.98) * 100)}%</span>
+              {!isWeb && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div className="inspector-label">
+                    <span>창 투명도</span>
+                    <span className="tabular">{Math.round((settings.opacity ?? 0.98) * 100)}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={74}
+                    max={100}
+                    value={Math.round((settings.opacity ?? 0.98) * 100)}
+                    onChange={(e) => onUpdateSettings({ opacity: Number(e.target.value) / 100 })}
+                    className="opacity-slider"
+                  />
                 </div>
-                <input
-                  type="range"
-                  min={74}
-                  max={100}
-                  value={Math.round((settings.opacity ?? 0.98) * 100)}
-                  onChange={(e) => onUpdateSettings({ opacity: Number(e.target.value) / 100 })}
-                  className="opacity-slider"
-                />
-              </div>
+              )}
 
               <div style={{ display: "flex", flexDirection: "column", gap: 9, paddingTop: 4 }}>
-                <label className="toggle-row">
-                  <span>항상 화면 위에 고정</span>
-                  <button
-                    role="switch"
-                    aria-checked={settings.alwaysOnTop}
-                    className={`toggle-switch ${settings.alwaysOnTop ? "on" : ""}`}
-                    onClick={() => onUpdateSettings({ alwaysOnTop: !settings.alwaysOnTop })}
-                  />
-                </label>
+                {!isWeb && (
+                  <label className="toggle-row">
+                    <span>항상 화면 위에 고정</span>
+                    <button
+                      role="switch"
+                      aria-checked={settings.alwaysOnTop}
+                      className={`toggle-switch ${settings.alwaysOnTop ? "on" : ""}`}
+                      onClick={() => onUpdateSettings({ alwaysOnTop: !settings.alwaysOnTop })}
+                    />
+                  </label>
+                )}
                 <label className="toggle-row">
                   <span>컴팩트 카드 보기</span>
                   <button
@@ -155,15 +177,17 @@ export const Titlebar: React.FC<TitlebarProps> = ({
                     onClick={() => onUpdateSettings({ compact: !settings.compact })}
                   />
                 </label>
-                <label className="toggle-row">
-                  <span>닫을 때 트레이로 숨기기</span>
-                  <button
-                    role="switch"
-                    aria-checked={settings.closeToTray}
-                    className={`toggle-switch ${settings.closeToTray ? "on" : ""}`}
-                    onClick={() => onUpdateSettings({ closeToTray: !settings.closeToTray })}
-                  />
-                </label>
+                {!isWeb && (
+                  <label className="toggle-row">
+                    <span>닫을 때 트레이로 숨기기</span>
+                    <button
+                      role="switch"
+                      aria-checked={settings.closeToTray}
+                      className={`toggle-switch ${settings.closeToTray ? "on" : ""}`}
+                      onClick={() => onUpdateSettings({ closeToTray: !settings.closeToTray })}
+                    />
+                  </label>
+                )}
                 {(platform === "win32" || platform === "darwin") && (
                   <label className="toggle-row">
                     <span>로그인 시 자동 실행</span>
@@ -178,17 +202,19 @@ export const Titlebar: React.FC<TitlebarProps> = ({
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 6, paddingTop: 4 }}>
-                <button
-                  className="secondary-btn"
-                  style={{ width: "100%", justifyContent: "center", height: 32 }}
-                  onClick={() => {
-                    setPopoverOpen(false);
-                    onSnapToSide();
-                  }}
-                >
-                  <PanelRight size={13.5} />
-                  <span>화면 오른쪽 사이드에 정렬</span>
-                </button>
+                {!isWeb && (
+                  <button
+                    className="secondary-btn"
+                    style={{ width: "100%", justifyContent: "center", height: 32 }}
+                    onClick={() => {
+                      setPopoverOpen(false);
+                      onSnapToSide();
+                    }}
+                  >
+                    <PanelRight size={13.5} />
+                    <span>화면 오른쪽 사이드에 정렬</span>
+                  </button>
+                )}
                 <div style={{ display: "flex", gap: 6 }}>
                   <button
                     className="secondary-btn"
@@ -213,6 +239,19 @@ export const Titlebar: React.FC<TitlebarProps> = ({
                     <span>복원</span>
                   </button>
                 </div>
+                {isWeb && (
+                  <a
+                    href={releasesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="secondary-btn"
+                    style={{ width: "100%", justifyContent: "center", height: 32, textDecoration: "none" }}
+                    onClick={() => setPopoverOpen(false)}
+                  >
+                    <ExternalLink size={13} />
+                    <span>데스크톱 앱 받기 (Win/Mac/Linux)</span>
+                  </a>
+                )}
                 {platform === "linux" && (
                   <button
                     className="secondary-btn"
@@ -231,12 +270,16 @@ export const Titlebar: React.FC<TitlebarProps> = ({
           )}
         </div>
 
-        <button className="icon-btn" onClick={onMinimize} title="최소화" aria-label="최소화">
-          <Minus size={14} strokeWidth={2} />
-        </button>
-        <button className="icon-btn danger" onClick={onClose} title="닫기" aria-label="닫기">
-          <X size={14.5} strokeWidth={2} />
-        </button>
+        {!isWeb && (
+          <>
+            <button className="icon-btn" onClick={onMinimize} title="최소화" aria-label="최소화">
+              <Minus size={14} strokeWidth={2} />
+            </button>
+            <button className="icon-btn danger" onClick={onClose} title="닫기" aria-label="닫기">
+              <X size={14.5} strokeWidth={2} />
+            </button>
+          </>
+        )}
       </div>
     </header>
   );

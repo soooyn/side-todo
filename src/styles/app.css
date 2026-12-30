@@ -70,6 +70,17 @@ textarea:focus-visible {
   background: transparent;
 }
 
+.window-stage[data-platform="web"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 18% 15%, var(--accent-soft), transparent 46%),
+    radial-gradient(circle at 85% 82%, var(--important-soft), transparent 48%),
+    var(--bg-pill);
+}
+
 .app-shell {
   width: 100%;
   height: 100%;
@@ -82,6 +93,51 @@ textarea:focus-visible {
   box-shadow: var(--shadow-window);
   overflow: hidden;
   position: relative;
+}
+
+.window-stage[data-platform="web"] .app-shell {
+  width: 100%;
+  max-width: 430px;
+  height: min(760px, 100%);
+  transition: max-width 200ms ease;
+}
+
+.window-stage[data-platform="web"] .app-shell[data-wide="true"] {
+  max-width: 940px;
+  height: min(820px, 100%);
+}
+
+.web-download-pill {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.web-download-pill:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+@media (max-width: 540px) {
+  .window-stage[data-platform="web"] {
+    padding: 0;
+  }
+  .window-stage[data-platform="web"] .app-shell {
+    max-width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
 }
 
 /* ============================================================================

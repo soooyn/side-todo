@@ -101,7 +101,50 @@ export const desktopClient = {
 
   async importBackup(): Promise<{ canceled: boolean; error?: string; data?: BackupPayload }> {
     if (window.todoAPI) return window.todoAPI.importBackupDialog();
-    return { canceled: true, error: "데스크톱 앱 환경에서 지원됩니다." };
+    return new Promise((resolve) => {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = ".json,application/json";
+      let settled = false;
+
+      const finish = (result: { canceled: boolean; error?: string; data?: BackupPayload }) => {
+        if (settled) return;
+        settled = true;
+        resolve(result);
+      };
+
+      input.addEventListener("cancel", () => finish({ canceled: true }));
+      input.addEventListener("change", async () => {
+        const file = input.files?.[0];
+        if (!file) {
+          finish({ canceled: true });
+          return;
+        }
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text) as Partial<BackupPayload>;
+          if (!Array.isArray(parsed.todos) || !Array.isArray(parsed.memos)) {
+            finish({ canceled: false, error: "올바른 TODO 백업 JSON 파일이 아니에요." });
+            return;
+          }
+          finish({
+            canceled: false,
+            data: {
+              app: parsed.app ?? "TODO",
+              version: parsed.version ?? "3.1.0",
+              exported_at: parsed.exported_at ?? new Date().toISOString(),
+              todos: parsed.todos,
+              memos: parsed.memos,
+              focus_sessions: Array.isArray(parsed.focus_sessions) ? parsed.focus_sessions : [],
+            },
+          });
+        } catch {
+          finish({ canceled: false, error: "백업 파일을 읽지 못했어요." });
+        }
+      });
+
+      input.click();
+    });
   },
 
   async exportMarkdown(defaultName: string, markdown: string): Promise<{ canceled: boolean; filePath?: string }> {

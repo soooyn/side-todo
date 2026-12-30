@@ -56,8 +56,8 @@ interface UndoSnapshot {
 
 export const App: React.FC = () => {
   const [loaded, setLoaded] = useState(false);
-  const [platform, setPlatform] = useState<string>("linux");
-  const [isWide, setIsWide] = useState<boolean>(() => window.innerWidth >= 680);
+  const [platform, setPlatform] = useState<string>(() => (desktopClient.isElectron() ? "linux" : "web"));
+  const [viewportWide, setViewportWide] = useState<boolean>(() => window.innerWidth >= 680);
 
   const [todos, setTodos] = useState<TodoItem[]>([]);
   const [memos, setMemos] = useState<MemoItem[]>([]);
@@ -89,9 +89,12 @@ export const App: React.FC = () => {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 4000);
   }, []);
 
+  const isWeb = platform === "web";
+  const isWide = isWeb ? viewportWide && settings.windowMode === "wide" : viewportWide;
+
   // Track responsive side vs wide mode cleanly
   useEffect(() => {
-    const onResize = () => setIsWide(window.innerWidth >= 680);
+    const onResize = () => setViewportWide(window.innerWidth >= 680);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -454,11 +457,16 @@ export const App: React.FC = () => {
   }, [showToast]);
 
   const handleToggleSizeMode = useCallback(async () => {
-    const next = await window.todoAPI?.windowToggleSizeMode();
-    if (next) {
-      updateSettings({ windowMode: next });
+    if (window.todoAPI) {
+      const next = await window.todoAPI.windowToggleSizeMode();
+      if (next) {
+        updateSettings({ windowMode: next });
+      }
+      return;
     }
-  }, [updateSettings]);
+    const next = settings.windowMode === "wide" ? "side" : "wide";
+    updateSettings({ windowMode: next });
+  }, [settings.windowMode, updateSettings]);
 
   // Global keyboard shortcuts
   useEffect(() => {
@@ -540,7 +548,7 @@ export const App: React.FC = () => {
   const modKey = platform === "darwin" ? "⌘K" : "Ctrl+K";
 
   return (
-    <div className="window-stage" data-theme={settings.theme}>
+    <div className="window-stage" data-theme={settings.theme} data-platform={platform}>
       <div
         className="app-shell"
         data-theme={settings.theme}
@@ -696,6 +704,7 @@ export const App: React.FC = () => {
           <CommandPalette
             todos={todos}
             memos={memos}
+            isWeb={isWeb}
             onClose={() => setPaletteOpen(false)}
             onSelectView={setActiveView}
             onOpenTask={(id) => {

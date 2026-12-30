@@ -20,6 +20,7 @@ import { getMemoDisplayTitle } from "../lib/tasks";
 interface CommandPaletteProps {
   todos: TodoItem[];
   memos: MemoItem[];
+  isWeb?: boolean;
   onClose: () => void;
   onSelectView: (view: NavView) => void;
   onOpenTask: (taskId: string) => void;
@@ -41,6 +42,7 @@ interface PaletteEntry {
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   todos,
   memos,
+  isWeb = false,
   onClose,
   onSelectView,
   onOpenTask,
@@ -68,7 +70,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       { id: "v-focus", title: "집중 타이머", kind: "탭", icon: <Timer size={15} />, run: () => onSelectView("focus") },
       { id: "v-insights", title: "주간 통계", kind: "탭", icon: <BarChart3 size={15} />, run: () => onSelectView("insights") },
       { id: "a-new-memo", title: "새 메모 작성", kind: "동작", icon: <FilePlus2 size={15} />, run: onCreateMemo },
-      { id: "a-snap", title: "화면 오른쪽 사이드에 정렬", kind: "창", icon: <PanelRight size={15} />, run: onSnapToSide },
+      ...(!isWeb
+        ? [{ id: "a-snap", title: "화면 오른쪽 사이드에 정렬", kind: "창", icon: <PanelRight size={15} />, run: onSnapToSide }]
+        : []),
       { id: "a-backup", title: "전체 데이터 JSON 백업", kind: "동작", icon: <Download size={15} />, run: onExportBackup },
       { id: "t-linen", title: "테마: 리넨 (따뜻한 로즈)", kind: "테마", icon: <Palette size={15} />, run: () => onSetTheme("linen") },
       { id: "t-latte", title: "테마: 라떼 (캐러멜)", kind: "테마", icon: <Palette size={15} />, run: () => onSetTheme("latte") },
@@ -98,7 +102,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return all.filter(
       (item) => item.title.toLowerCase().includes(q) || item.kind.toLowerCase().includes(q),
     );
-  }, [todos, memos, query, onSelectView, onOpenTask, onOpenMemo, onCreateMemo, onSetTheme, onSnapToSide, onExportBackup]);
+  }, [todos, memos, isWeb, query, onSelectView, onOpenTask, onOpenMemo, onCreateMemo, onSetTheme, onSnapToSide, onExportBackup]);
 
   useEffect(() => {
     setSelectedIdx(0);

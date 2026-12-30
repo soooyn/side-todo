@@ -11,6 +11,8 @@
 ![Linux](https://img.shields.io/badge/Linux-AppImage%20%2F%20DEB-2E8B5B?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-3.1.0-E85B71?style=flat-square)
 
+**[최신 버전 다운로드 (GitHub Releases)](https://github.com/soooyn/side-todo/releases/latest)** · **[브라우저에서 바로 쓰기 (Web Demo)](https://soooyn.github.io/side-todo/)**
+
 <br />
 
 <img src="docs/screenshots/hero-showcase.png" alt="TODO Side Companion Showcase" width="100%" />
@@ -70,19 +72,15 @@
 
 ## OS별 설치 방법
 
-### 0. 설치 파일 다운로드
-1. 이 GitHub 저장소 상단의 **[Actions](../../actions)** 탭으로 이동합니다.
-2. 가장 최근에 성공(초록 체크)한 **Build Cross-Platform Releases** 실행 항목을 클릭합니다.
-3. 페이지 맨 아래 **Artifacts** 목록에서 본인 OS에 맞는 압축 파일을 다운로드해 압축을 풉니다.
-   - Windows: `todo-windows-latest`
-   - macOS: `todo-macos-latest`
-   - Linux: `todo-ubuntu-latest`
+### 0. 설치 파일 다운로드 (또는 웹에서 바로 실행)
+- **설치 없이 바로 쓰기**: **[GitHub Pages 웹 버전](https://soooyn.github.io/side-todo/)** 에서 브라우저(`localStorage`)로 즉시 사용할 수 있습니다.
+- **데스크톱 앱 설치 파일**: **[GitHub Releases 최신 버전](https://github.com/soooyn/side-todo/releases/latest)** 페이지 하단의 **Assets**에서 본인 OS에 맞는 설치 파일을 바로 다운로드하세요. *(GitHub 로그인 불필요)*
 
 ---
 
 ### Windows 설치 방법
 
-압축을 풀면 2가지 파일이 들어 있습니다.
+**Assets**에서 원하는 방식의 설치 파일을 다운로드합니다.
 
 #### 방법 A: 일반 설치형 (추천) — `TODO Setup 3.1.0.exe`
 1. `TODO Setup 3.1.0.exe`를 더블클릭합니다.
@@ -97,7 +95,7 @@
 
 ### macOS 설치 방법
 
-압축을 풀면 Mac 칩셋에 맞는 설치 파일이 들어 있습니다.
+**Assets**에서 Mac 칩셋에 맞는 `.dmg` 파일을 다운로드합니다.
 - **Apple Silicon (M1 / M2 / M3 / M4 Mac)**: `TODO-3.1.0-arm64.dmg`
 - **Intel Mac**: `TODO-3.1.0.dmg`
 
@@ -115,7 +113,7 @@
 
 ### Linux (Ubuntu / Debian) 설치 방법
 
-압축을 풀면 `.deb` 패키지와 `.AppImage` 파일이 들어 있습니다.
+**Assets**에서 `.deb` 패키지 또는 `.AppImage` 파일을 다운로드합니다.
 
 #### 방법 A: `.deb` 패키지 설치 (Ubuntu / Debian 추천)
 터미널에서 아래 명령으로 설치하면 앱 목록에 `TODO`가 자동 등록됩니다:

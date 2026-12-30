@@ -1,4 +1,4 @@
-name: Build Cross-Platform Releases
+name: Build and Publish Cross-Platform Releases
 
 on:
   push:
@@ -52,4 +52,44 @@ jobs:
             release/*.zip
             release/*.AppImage
             release/*.deb
-          if-no-files-found: warn
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all OS build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+
+      - name: List assets and generate SHA256 checksums
+        working-directory: release-artifacts
+        run: |
+          ls -lh
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "TODO ${{ github.ref_name }}"
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          body: |
+            ## TODO ${{ github.ref_name }} (Cross-Platform Side Companion)
+
+            ### OS별 설치 파일 다운로드
+            - **Windows**: `TODO Setup *.exe` (설치형 추천) 또는 `TODO *.exe` (무설치 포터블)
+            - **macOS (Apple Silicon M1~M4)**: `TODO-*-arm64.dmg`
+            - **macOS (Intel)**: `TODO-*.dmg` (`arm64`가 붙지 않은 파일)
+            - **Linux (Ubuntu / Debian)**: `todo-desktop_*_amd64.deb` 또는 `TODO-*.AppImage`
+
+            > 설치 없이 브라우저에서 바로 써보려면 **[웹 버전 (GitHub Pages)](https://soooyn.github.io/side-todo/)** 을 열어 보세요.
+            > 자세한 설치 방법(Windows SmartScreen / macOS Gatekeeper 안내)은 [README](https://github.com/soooyn/side-todo#os별-설치-방법)를 참고하세요.
+          files: release-artifacts/*
